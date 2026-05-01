@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I-Med Claims · Organizational Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --imed-purple: #4a1d6e;
+    --imed-purple-deep: #2e0d4a;
+    --imed-green: #5cb85c;
+    --imed-green-deep: #3d8b3d;
+    --paper: #fbfaf7;
+    --paper-warm: #f4f1ea;
+    --ink: #1a1a2e;
+    --ink-soft: #2d2d44;
+    --slate: #5a5a6e;
+    --slate-light: #8a8a9a;
+    --hairline: #d8d4cb;
+    --rule: #1a1a2e;
+    --gold: #c9a449;
+    --gold-deep: #9c7e2f;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #1f1f2e;
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.4;
+  }
+
+  .page {
+    max-width: 1500px;
+    margin: 24px auto;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(74,29,110,0.04) 0%, transparent 35%),
+      radial-gradient(circle at 92% 96%, rgba(92,184,92,0.03) 0%, transparent 35%);
+    box-shadow: 0 60px 120px rgba(0,0,0,0.5);
+    border: 1px solid #2a2a40;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(26,26,46,0.006) 2px,
+        rgba(26,26,46,0.006) 4px
+      );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .page > * { position: relative; z-index: 2; }
+
+  /* MASTHEAD */
+  .masthead {
+    background: linear-gradient(135deg, var(--imed-purple-deep) 0%, var(--imed-purple) 100%);
+    color: var(--paper);
+    padding: 32px 56px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 240px;
+    height: 100%;
+    background:
+      linear-gradient(115deg, transparent 0%, transparent 30%, var(--imed-green) 30%, var(--imed-green) 35%, transparent 35%, transparent 60%, #8a4dab 60%, #8a4dab 65%, transparent 65%);
+    opacity: 0.85;
+  }
+
+  .masthead-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .imed-logo {
+    background: var(--paper);
+    padding: 14px 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .imed-logo .imed-i {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--imed-purple);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .imed-logo .imed-text {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--imed-purple);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .imed-logo .imed-cross {
+    color: var(--imed-green);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+    margin-left: 2px;
+  }
+
+  .masthead-title {
+    text-align: center;
+  }
+
+  .masthead-eyebrow {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: rgba(251,250,247,0.6);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .masthead-title h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--paper);
+    letter-spacing: -0.015em;
+    font-style: italic;
+  }
+
+  .masthead-title h1 .accent {
+    font-style: normal;
+    color: var(--imed-green);
+    font-weight: 700;
+  }
+
+  .masthead-stamp {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(251,250,247,0.7);
+    line-height: 1.7;
+    text-transform: uppercase;
+  }
+
+  .masthead-stamp .stamp-box {
+    display: inline-block;
+    border: 1px solid var(--imed-green);
+    color: var(--imed-green);
+    padding: 3px 10px;
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    font-size: 8px;
+  }
+
+  /* PORTFOLIO STATEMENT */
+  .portfolio-statement {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 24px 56px;
+    border-bottom: 3px solid var(--imed-green);
+    position: relative;
+  }
+
+  .portfolio-statement::before {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 33%;
+    height: 3px;
+    background: var(--imed-purple);
+  }
+
+  .portfolio-statement-grid {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .portfolio-mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--imed-green);
+    font-weight: 700;
+  }
+
+  .portfolio-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: rgba(251,250,247,0.92);
+    font-weight: 400;
+  }
+
+  .portfolio-text strong {
+    color: var(--paper);
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .portfolio-stats {
+    display: flex;
+    gap: 24px;
+  }
+
+  .portfolio-stat {
+    text-align: right;
+  }
+
+  .portfolio-stat .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--imed-green);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .portfolio-stat .label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: rgba(251,250,247,0.6);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    padding: 28px 56px 14px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 24px;
+    border-bottom: 2px double var(--ink);
+    margin: 0 0 0;
+  }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    font-style: italic;
+  }
+
+  .section-title em {
+    color: var(--imed-purple);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .section-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--slate);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* PARENT ENTITY BLOCK */
+  .parent-block {
+    padding: 28px 56px 0;
+  }
+
+  .parent-card {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+  }
+
+  .parent-card::before {
+    content: 'PARENT ENTITY';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--ink);
+    color: var(--imed-green);
+    padding: 3px 10px;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+  }
+
+  .parent-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .parent-name .since {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold-deep);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  .parent-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  .parent-stats {
+    display: flex;
+    gap: 32px;
+    border-left: 1px solid var(--hairline);
+    padding-left: 32px;
+  }
+
+  .parent-stat {
+    text-align: center;
+  }
+
+  .parent-stat .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--imed-purple);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .parent-stat .label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--slate);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* CONNECTOR */
+  .connector {
+    height: 24px;
+    position: relative;
+    margin: 0 56px;
+  }
+
+  .connector::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink);
+  }
+
+  /* BUSINESS UNITS GRID */
+  .business-units {
+    padding: 0 56px 8px;
+  }
+
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+  }
+
+  .units-grid::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 8.33%;
+    right: 8.33%;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .unit {
+    border-right: 1px solid var(--hairline);
+    padding: 22px 18px 20px;
+    position: relative;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .unit:last-child { border-right: none; }
+
+  .unit::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 1px;
+    height: 24px;
+    background: var(--ink);
+  }
+
+  .unit-tier {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .unit-brand {
+    margin-bottom: 14px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+  }
+
+  .unit-brand .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .unit-brand .brand-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .unit-brand .brand-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .unit-brand .brand-mini {
+    font-family: var(--mono);
+    font-size: 8px;
+    color: var(--slate);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .unit-discipline {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .unit-spec {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--slate);
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .unit-caps {
+    list-style: none;
+    flex: 1;
+  }
+
+  .unit-caps li {
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    padding: 4px 0 4px 14px;
+    position: relative;
+    border-bottom: 1px dotted #e0dcd0;
+  }
+
+  .unit-caps li:last-child { border-bottom: none; }
+
+  .unit-caps li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 1px;
+    background: var(--gold-deep);
+  }
+
+  /* Brand colors per unit */
+  .unit.prg .brand-circle { background: linear-gradient(135deg, #1f3a5f 0%, #2c5282 100%); }
+  .unit.prg .unit-tier { color: #2c5282; }
+  .unit.prg .brand-circle::after { content: 'P'; }
+
+  .unit.imed .brand-circle { background: linear-gradient(135deg, var(--imed-purple-deep) 0%, var(--imed-purple) 100%); }
+  .unit.imed .unit-tier { color: var(--imed-purple); }
+  .unit.imed { background: linear-gradient(180deg, rgba(74,29,110,0.04) 0%, rgba(74,29,110,0) 30%); }
+  .unit.imed .brand-circle::after { content: 'i'; font-style: italic; }
+
+  .unit.pcm .brand-circle { background: linear-gradient(135deg, var(--imed-green-deep) 0%, var(--imed-green) 100%); }
+  .unit.pcm .unit-tier { color: var(--imed-green-deep); }
+  .unit.pcm .brand-circle::after { content: 'P'; }
+
+  .unit.rpd .brand-circle { background: linear-gradient(135deg, #1f3a5f 0%, #355a8c 100%); }
+  .unit.rpd .unit-tier { color: #355a8c; }
+  .unit.rpd .brand-circle::after { content: 'R'; }
+
+  .unit.gfm .brand-circle { background: linear-gradient(135deg, #b8860b 0%, #d4a017 100%); }
+  .unit.gfm .unit-tier { color: var(--gold-deep); }
+  .unit.gfm .brand-circle::after { content: 'G'; }
+
+  .unit.cyrx .brand-circle { background: linear-gradient(135deg, #3a1f4f 0%, #5a3070 100%); }
+  .unit.cyrx .unit-tier { color: #5a3070; }
+  .unit.cyrx .brand-circle::after { content: 'C'; }
+
+  /* Bidder marker */
+  .unit.bidder {
+    border: 2px solid var(--imed-purple);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .unit.bidder::after {
+    content: 'BIDDING ENTITY · THIS RFP';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    background: var(--imed-purple);
+    color: var(--imed-green);
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 7px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .unit.bidder { padding-bottom: 26px; }
+
+  /* LEADERSHIP SECTION */
+  .leadership {
+    padding: 0 56px 32px;
+    margin-top: 24px;
+  }
+
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .lead-group {
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    padding: 16px 18px 14px;
+    position: relative;
+  }
+
+  .lead-group::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .lead-group.commercial::before { background: var(--imed-purple); }
+  .lead-group.operations::before { background: var(--imed-green-deep); }
+  .lead-group.tech::before { background: #2c5282; }
+  .lead-group.governance::before { background: var(--gold-deep); }
+
+  .lead-group-label {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    color: var(--slate);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .lead-group-label .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .lead-group.commercial .dot { background: var(--imed-purple); }
+  .lead-group.operations .dot { background: var(--imed-green-deep); }
+  .lead-group.tech .dot { background: #2c5282; }
+  .lead-group.governance .dot { background: var(--gold-deep); }
+
+  .lead-list {
+    list-style: none;
+  }
+
+  .lead-list li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #e0dcd0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .lead-list li:last-child { border-bottom: none; }
+
+  .lead-name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+
+  .lead-title {
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--slate);
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  .ceo-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    border-top: 2px solid var(--imed-green);
+    border-bottom: 2px solid var(--imed-purple);
+  }
+
+  .ceo-eyebrow {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    color: var(--imed-green);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .ceo-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--paper);
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+
+  .ceo-name em {
+    font-style: italic;
+    color: var(--imed-green);
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  .ceo-tag {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: rgba(251,250,247,0.7);
+    margin-top: 4px;
+  }
+
+  .ceo-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(251,250,247,0.6);
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .colophon {
+    padding: 18px 56px 24px;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    background: var(--paper-warm);
+  }
+
+  .colo-block {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--slate);
+    text-transform: uppercase;
+    line-height: 1.7;
+  }
+
+  .colo-block .label {
+    color: var(--gold-deep);
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .colo-block .value {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .colo-block.center { text-align: center; }
+  .colo-block.right { text-align: right; }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============================ MASTHEAD ============================ -->
+  <div class="masthead">
+    <div class="masthead-row">
+      <div class="imed-logo">
+        <span class="imed-i">I</span><span class="imed-text">-Med</span><span class="imed-cross">+</span><span class="imed-text" style="margin-left:4px;">Claims</span>
+      </div>
+      <div class="masthead-title">
+        <div class="masthead-eyebrow">Organizational Overview · Capabilities · Leadership</div>
+        <h1>One bidder. <span class="accent">An entire portfolio</span> behind it.</h1>
+      </div>
+      <div class="masthead-stamp">
+        Submitted to<br>
+        <strong style="color:var(--paper);font-size:11px;">Fairview Health Services</strong><br>
+        via Premier Inc.<br>
+        <span class="stamp-box">RFP · April 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ PORTFOLIO STATEMENT ============================ -->
+  <div class="portfolio-statement">
+    <div class="portfolio-statement-grid">
+      <div class="portfolio-mark">"</div>
+      <div class="portfolio-text">
+        <strong>I-Med Claims is a division of Physicians Revenue Group, Inc.</strong> and its portfolio of commonly held companies — a healthcare services platform built over nearly three decades, operating across revenue cycle management, value-based care programs, remote patient monitoring, healthcare digital marketing, and cybersecurity and compliance.
+      </div>
+      <div class="portfolio-stats">
+        <div class="portfolio-stat">
+          <div class="num">28+</div>
+          <div class="label">Years</div>
+        </div>
+        <div class="portfolio-stat">
+          <div class="num">2,800</div>
+          <div class="label">Team Members</div>
+        </div>
+        <div class="portfolio-stat">
+          <div class="num">45+</div>
+          <div class="label">States Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ PARENT ENTITY ============================ -->
+  <div class="parent-block">
+    <div class="parent-card">
+      <div>
+        <div class="parent-name">Physicians Revenue Group, Inc. <span class="since">EST. 1997</span></div>
+        <div class="parent-tagline">The parent entity of an integrated healthcare services platform spanning six specialized business units across the United States, Pakistan, and India.</div>
+      </div>
+      <div class="parent-stats">
+        <div class="parent-stat">
+          <div class="num">6</div>
+          <div class="label">Business Units</div>
+        </div>
+        <div class="parent-stat">
+          <div class="num">3</div>
+          <div class="label">Countries</div>
+        </div>
+        <div class="parent-stat">
+          <div class="num">400+</div>
+          <div class="label">Healthcare Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ CONNECTOR ============================ -->
+  <div class="connector"></div>
+
+  <!-- ============================ BUSINESS UNITS ============================ -->
+  <div class="business-units">
+
+    <div class="units-grid">
+
+      <!-- PRG -->
+      <div class="unit prg">
+        <div class="unit-tier">Pillar I · RCM</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">PRG</div>
+              <div class="brand-mini">Physicians Revenue Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Physician Practice Revenue Cycle Management</div>
+        <div class="unit-spec">Multi-specialty professional fee billing across hundreds of physician practices nationwide.</div>
+        <ul class="unit-caps">
+          <li>Multi-specialty professional fee billing</li>
+          <li>Coding &amp; denial management</li>
+          <li>AR management &amp; follow-up</li>
+          <li>Payer contract negotiation</li>
+          <li>MACRA &amp; MIPS reporting</li>
+          <li>Practice analytics &amp; intelligence</li>
+        </ul>
+      </div>
+
+      <!-- IMED -->
+      <div class="unit imed bidder">
+        <div class="unit-tier">Pillar I · Enterprise RCM</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">I-Med Claims</div>
+              <div class="brand-mini">Hospital &amp; Multi-State RCM</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Hospital &amp; Multi-State Enterprise RCM</div>
+        <div class="unit-spec">Specialized billing, credentialing, and enrollment for complex hospital and multi-state Medicaid environments.</div>
+        <ul class="unit-caps">
+          <li>Out-of-state Medicaid billing</li>
+          <li>Hospital Part A &amp; Part B billing</li>
+          <li>Multi-state credentialing &amp; enrollment</li>
+          <li>Verification of benefits</li>
+          <li>Advanced eligibility verification</li>
+          <li>Prior authorization services</li>
+        </ul>
+      </div>
+
+      <!-- PCM -->
+      <div class="unit pcm">
+        <div class="unit-tier">Pillar II · Care Programs</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">PCM</div>
+              <div class="brand-mini">Passionate Care Management</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Chronic &amp; Principal Care Management</div>
+        <div class="unit-spec">Value-based care programs that generate additional reimbursable revenue while improving patient outcomes.</div>
+        <ul class="unit-caps">
+          <li>Chronic Care Management (CCM)</li>
+          <li>Principal Care Management (PCM)</li>
+          <li>Behavioral Health Integration (BHI)</li>
+          <li>Clinical staffing &amp; care coordination</li>
+          <li>Value-based care enablement</li>
+          <li>CCM &amp; PCM CPT code billing</li>
+        </ul>
+      </div>
+
+      <!-- RPD -->
+      <div class="unit rpd">
+        <div class="unit-tier">Pillar III · Devices</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">RPD</div>
+              <div class="brand-mini">Remote Patient Devices</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Remote Patient Monitoring</div>
+        <div class="unit-spec">FDA-cleared connected device programs with clinical monitoring and integrated billing across the patient population.</div>
+        <ul class="unit-caps">
+          <li>Remote Patient Monitoring (RPM)</li>
+          <li>FDA-cleared connected devices</li>
+          <li>Cellular gateway connectivity</li>
+          <li>Clinical monitoring staff</li>
+          <li>Patient enrollment &amp; engagement</li>
+          <li>RPM CPT code billing</li>
+        </ul>
+      </div>
+
+      <!-- GFM -->
+      <div class="unit gfm">
+        <div class="unit-tier">Pillar IV · Marketing</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">GFM</div>
+              <div class="brand-mini">Physicians Digital Services</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Healthcare Digital Marketing</div>
+        <div class="unit-spec">Patient acquisition, brand development, and reputation management built specifically for healthcare practices.</div>
+        <ul class="unit-caps">
+          <li>SEO &amp; digital marketing</li>
+          <li>Patient acquisition campaigns</li>
+          <li>Reputation &amp; brand management</li>
+          <li>Web design &amp; content development</li>
+          <li>Local listings &amp; review management</li>
+          <li>Healthcare-specific creative</li>
+        </ul>
+      </div>
+
+      <!-- CyRx -->
+      <div class="unit cyrx">
+        <div class="unit-tier">Pillar V · Security</div>
+        <div class="unit-brand">
+          <div class="brand-mark">
+            <div class="brand-circle"></div>
+            <div>
+              <div class="brand-name">CyRx360</div>
+              <div class="brand-mini">Cybersecurity &amp; Compliance</div>
+            </div>
+          </div>
+        </div>
+        <div class="unit-discipline">Cybersecurity &amp; Compliance Services</div>
+        <div class="unit-spec">Healthcare-specific managed security services with HIPAA, SOC 2, and ISO 27001 compliance expertise.</div>
+        <ul class="unit-caps">
+          <li>24/7/365 Security Operations Center</li>
+          <li>HIPAA, SOC 2, ISO 27001 compliance</li>
+          <li>Ransomware &amp; endpoint protection</li>
+          <li>Dark web surveillance</li>
+          <li>Incident response &amp; recovery</li>
+          <li>vCISO &amp; security advisory</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ LEADERSHIP ============================ -->
+  <div class="leadership">
+
+    <div class="section-header" style="border-bottom:none;padding:24px 0 0;">
+      <div>
+        <div class="section-eyebrow">§ Leadership · Functional Structure</div>
+        <div class="section-title">The senior team <em>behind the platform.</em></div>
+      </div>
+      <div></div>
+      <div class="section-meta">Organized by function · Reporting to the President &amp; CEO</div>
+    </div>
+
+    <div class="ceo-bar">
+      <div>
+        <div class="ceo-eyebrow">President &amp; Chief Executive Officer</div>
+        <div class="ceo-name">Mansoor Ahmed</div>
+        <div class="ceo-tag">Founder · Physicians Revenue Group, Inc. and its portfolio of commonly held companies</div>
+      </div>
+      <div></div>
+      <div class="ceo-meta">
+        Headquartered<br>
+        Downers Grove, Illinois<br>
+        United States
+      </div>
+    </div>
+
+    <div class="leadership-grid">
+
+      <div class="lead-group commercial">
+        <div class="lead-group-label"><span class="dot"></span>Commercial &amp; Growth</div>
+        <ul class="lead-list">
+          <li>
+            <div class="lead-name">Diane Schultz</div>
+            <div class="lead-title">EVP of Growth, Strategy &amp; Partnerships</div>
+          </li>
+          <li>
+            <div class="lead-name">Zohaib Haider</div>
+            <div class="lead-title">VP of Sales</div>
+          </li>
+          <li>
+            <div class="lead-name">Todd Lewison</div>
+            <div class="lead-title">Director of Sales &amp; Revenue</div>
+          </li>
+          <li>
+            <div class="lead-name">Steve Theriault</div>
+            <div class="lead-title">Director of Marketing &amp; Product</div>
+          </li>
+          <li>
+            <div class="lead-name">Joe Petzoldt</div>
+            <div class="lead-title">Inside Sales Manager</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lead-group operations">
+        <div class="lead-group-label"><span class="dot"></span>Operations &amp; Clinical</div>
+        <ul class="lead-list">
+          <li>
+            <div class="lead-name">Cecilia Montalvo</div>
+            <div class="lead-title">Director of RCM &amp; Operations</div>
+          </li>
+          <li>
+            <div class="lead-name">Cocoa Tawfik</div>
+            <div class="lead-title">Revenue Cycle &amp; Credentialing Manager</div>
+          </li>
+          <li>
+            <div class="lead-name">Dr. Kristine Rucker</div>
+            <div class="lead-title">Associate Director, Value-Based Care Programs</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lead-group tech">
+        <div class="lead-group-label"><span class="dot"></span>Technology &amp; Security</div>
+        <ul class="lead-list">
+          <li>
+            <div class="lead-name">Azan Khan</div>
+            <div class="lead-title">Global Head of Technology, Innovation &amp; Security</div>
+          </li>
+          <li>
+            <div class="lead-name">Erica Gray</div>
+            <div class="lead-title">Security, Privacy &amp; Compliance Officer</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lead-group governance">
+        <div class="lead-group-label"><span class="dot"></span>Finance &amp; Legal</div>
+        <ul class="lead-list">
+          <li>
+            <div class="lead-name">Paul Nosek</div>
+            <div class="lead-title">Controller</div>
+          </li>
+          <li>
+            <div class="lead-name">Sean McNulty</div>
+            <div class="lead-title">General Counsel</div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ COLOPHON ============================ -->
+  <div class="colophon">
+    <div class="colo-block">
+      <span class="label">Headquarters</span>
+      <span class="value">Downers Grove, Illinois</span>
+    </div>
+    <div class="colo-block center">
+      <span class="label">Operations Footprint</span>
+      <span class="value">United States · Pakistan · India</span>
+    </div>
+    <div class="colo-block right">
+      <span class="label">Established</span>
+      <span class="value">Physicians Revenue Group, Inc. · 1997</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
